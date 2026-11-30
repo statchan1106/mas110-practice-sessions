@@ -5,6 +5,7 @@ import { polynomialsNotebook } from '@/lib/chapter-four/polynomials';
 import { qrNotebook } from '@/lib/chapter-four/qr-decomposition';
 import { chapterFivePrimer, chapterFiveSections } from '@/lib/chapter-five-data';
 import { chapterSevenSections } from '@/lib/chapter-seven-data';
+import { determinantLab } from '@/lib/chapter-eight/determinant';
 
 const repositoryBase = 'https://github.com/kyunghyuncho/Foundations_of_LADS';
 const colabBase =
@@ -104,9 +105,11 @@ export const courseChapters: CourseChapter[] = [
   {
     number: '08',
     title: 'Determinants',
-    summary: 'Determinants, geometric scaling, and matrix update identities.',
+    summary:
+      'Trace cofactors, triangular pivots, and a rank-one update using the lecture’s second difference matrix.',
     sourceNotebooks: 1,
-    status: 'preparing',
+    status: 'available',
+    href: '/chapter-8',
   },
   {
     number: '09',
@@ -375,7 +378,13 @@ export const courseGroups: CourseGroup[] = [
         colabUrl,
         status: 'interactive' as const,
       })),
-      notebook('Determinant', 'Ch8 Determinant.ipynb'),
+      {
+        title: determinantLab.title,
+        filename: determinantLab.filename,
+        githubUrl: determinantLab.githubUrl,
+        colabUrl: determinantLab.colabUrl,
+        status: 'interactive',
+      },
       notebook('Eigenvalues', 'Ch9 Eigenvalues.ipynb'),
       notebook('Perron–Frobenius', 'Ch10-1 Perron-Frobenius.ipynb'),
       notebook('Eigenvalue Adjustment', 'Ch10-2 Eigenvalue Adjustment.ipynb'),

@@ -16,6 +16,8 @@ const pages = [
   'chapter-7/positive-definite.html',
   'chapter-7/symmetric-eigenvalues.html',
   'chapter-7/lecture-notes.html',
+  'chapter-8.html',
+  'chapter-8/determinant.html',
 ];
 for (const page of pages) {
   const html = fs.readFileSync(path.join(root, page), 'utf8');

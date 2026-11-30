@@ -57,6 +57,8 @@ Chapter 7 uses one 2 × 2 matrix across two guided labs. Lab 7.1 traces a quadra
 
 Regenerate the Chapter 7 companion notebooks with `node scripts/sync-chapter7-notebooks.mjs`. Their cells follow the same code as the walkthroughs and include one input change to try.
 
+Chapter 8 uses the second difference matrix from Lecture 8, Example 8.1. The guided lab computes its determinant by cofactors and elimination, then applies the rank-one determinant lemma. The chapter also reviews the Schur complement and inverse updates. Regenerate the companion notebook with `node scripts/sync-chapter8-notebooks.mjs`.
+
 ## Maintainer and questions
 
 Practice materials are prepared and maintained by **Seongchan Lee**. Questions about the materials or code can be sent to `statchan1106 [at] kaist.ac.kr`.
