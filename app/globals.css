@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 @import 'tailwindcss';
 @import 'tw-animate-css';
 @import 'shadcn/tailwind.css';
@@ -39,25 +40,25 @@
 }
 
 :root {
-  --background: oklch(0.982 0.008 84);
-  --foreground: oklch(0.235 0.042 255);
-  --card: oklch(0.995 0.004 84);
-  --card-foreground: oklch(0.235 0.035 244);
-  --popover: oklch(0.995 0.007 91);
-  --popover-foreground: oklch(0.235 0.035 244);
-  --primary: oklch(0.43 0.14 252);
-  --primary-foreground: oklch(0.99 0.006 91);
-  --secondary: oklch(0.935 0.025 250);
-  --secondary-foreground: oklch(0.31 0.09 252);
-  --muted: oklch(0.946 0.011 84);
-  --muted-foreground: oklch(0.43 0.035 244);
+  --background: #ffffff;
+  --foreground: #1b1f24;
+  --card: #ffffff;
+  --card-foreground: #1b1f24;
+  --popover: #ffffff;
+  --popover-foreground: #1b1f24;
+  --primary: #0b4f8a;
+  --primary-foreground: #ffffff;
+  --secondary: #e8f0f8;
+  --secondary-foreground: #0b4f8a;
+  --muted: #f6f7f9;
+  --muted-foreground: #5b6470;
   --accent: oklch(0.91 0.07 72);
   --accent-foreground: oklch(0.37 0.09 55);
   --destructive: oklch(0.58 0.2 28);
-  --border: oklch(0.845 0.018 84);
-  --border-strong: oklch(0.65 0.018 84);
-  --input: oklch(0.865 0.023 91);
-  --ring: oklch(0.54 0.13 252);
+  --border: #e3e6ea;
+  --border-strong: #b8bfc8;
+  --input: #dde1e6;
+  --ring: #0b4f8a;
   --chart-1: oklch(0.52 0.11 190);
   --chart-2: oklch(0.67 0.13 67);
   --chart-3: oklch(0.55 0.11 244);
@@ -78,10 +79,12 @@
   --result-bg: #d1fae5;
   --result-fg: #065f46;
   --font-sans:
-    'Pretendard Variable', Pretendard, 'Noto Sans KR', 'Apple SD Gothic Neo',
-    'Segoe UI', sans-serif;
+    Inter, 'Pretendard Variable', Pretendard, 'Noto Sans KR',
+    'Apple SD Gothic Neo', 'Segoe UI', system-ui, sans-serif;
   --font-mono: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
-  --font-heading: Georgia, 'Times New Roman', serif;
+  --font-heading: var(--font-sans);
+  --font-label: var(--font-sans);
+  --font-math: Georgia, 'Times New Roman', serif;
 }
 
 .dark {
@@ -186,27 +189,36 @@
 
   .section-kicker {
     color: var(--primary);
-    font-family: var(--font-mono);
+    font-family: var(--font-label);
     font-size: 0.76rem;
     font-weight: 650;
-    letter-spacing: 0.13em;
+    letter-spacing: 0.09em;
     text-transform: uppercase;
   }
 
   .course-title {
     font-family: var(--font-heading);
-    font-size: clamp(2.9rem, 5.4vw, 5.25rem);
-    font-weight: 500;
-    letter-spacing: -0.052em;
-    line-height: 0.95;
+    font-size: clamp(2.6rem, 5vw, 4.6rem);
+    font-weight: 700;
+    letter-spacing: -0.035em;
+    line-height: 1.02;
   }
 
   .section-title {
     font-family: var(--font-heading);
-    font-size: clamp(1.9rem, 3vw, 2.75rem);
-    font-weight: 500;
-    letter-spacing: -0.025em;
-    line-height: 1.08;
+    font-size: clamp(1.7rem, 2.8vw, 2.4rem);
+    font-weight: 700;
+    letter-spacing: -0.022em;
+    line-height: 1.15;
+  }
+
+  h2.section-title,
+  .notebook-bar h2,
+  .trace-header h2,
+  .session-note h2 {
+    color: var(--primary);
+    font-weight: 700;
+    letter-spacing: -0.015em;
   }
 
   .schedule-sheet {
@@ -227,13 +239,13 @@
 
   .schedule-time > span {
     color: var(--muted-foreground);
-    font-family: var(--font-mono);
+    font-family: var(--font-label);
     font-size: 0.68rem;
     text-transform: uppercase;
   }
 
   .schedule-time strong {
-    font-family: var(--font-mono);
+    font-family: var(--font-label);
     font-size: 1.05rem;
   }
 
@@ -269,7 +281,7 @@
 
   .session-note dt {
     color: var(--primary);
-    font-family: var(--font-mono);
+    font-family: var(--font-label);
     font-size: 0.74rem;
     font-weight: 700;
     text-transform: uppercase;
@@ -349,7 +361,7 @@
   }
 
   .math-label {
-    font-family: var(--font-heading);
+    font-family: var(--font-math);
     font-style: italic;
     color: var(--foreground);
   }
@@ -379,7 +391,7 @@
   }
   .syllabus-number {
     color: var(--primary);
-    font-family: var(--font-mono);
+    font-family: var(--font-label);
     font-size: 0.8rem;
   }
   .syllabus-row strong {
@@ -439,7 +451,7 @@
 
   .chapter-directory-number {
     color: var(--primary);
-    font-family: var(--font-mono);
+    font-family: var(--font-label);
     font-size: 0.82rem;
     font-weight: 700;
   }
@@ -447,8 +459,9 @@
   .chapter-directory-copy strong {
     display: block;
     font-family: var(--font-heading);
-    font-size: 1.35rem;
-    font-weight: 500;
+    font-size: 1.25rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
     line-height: 1.2;
   }
 
@@ -462,7 +475,7 @@
 
   .chapter-directory-source {
     color: var(--muted-foreground);
-    font-family: var(--font-mono);
+    font-family: var(--font-label);
     font-size: 0.75rem;
   }
 
@@ -470,7 +483,7 @@
     justify-self: start;
     border: 1px solid color-mix(in oklch, var(--foreground) 24%, transparent);
     padding: 0.3rem 0.55rem;
-    font-family: var(--font-mono);
+    font-family: var(--font-label);
     font-size: 0.7rem;
     font-weight: 700;
     letter-spacing: 0.03em;
@@ -507,7 +520,7 @@
   .method-step > span {
     display: block;
     color: var(--primary);
-    font-family: var(--font-mono);
+    font-family: var(--font-label);
     font-size: 0.75rem;
   }
   .method-step strong {
@@ -603,7 +616,7 @@
   .chapter-question > span,
   .source-note > span {
     color: var(--primary);
-    font-family: var(--font-mono);
+    font-family: var(--font-label);
     font-size: 0.75rem;
     letter-spacing: 0.1em;
     text-transform: uppercase;
@@ -637,7 +650,7 @@
   }
   .concept-ledger dt > span:first-child {
     color: var(--primary);
-    font-family: var(--font-mono);
+    font-family: var(--font-label);
     font-size: 0.75rem;
   }
   .concept-ledger dd {
@@ -680,7 +693,7 @@
   .lecture-matrix figcaption {
     margin-bottom: 0.65rem;
     color: var(--muted-foreground);
-    font-family: var(--font-mono);
+    font-family: var(--font-label);
     font-size: 0.7rem;
     letter-spacing: 0.07em;
     text-transform: uppercase;
@@ -758,7 +771,7 @@
 
   .bridge-conclusion > span {
     color: var(--muted-foreground);
-    font-family: var(--font-mono);
+    font-family: var(--font-label);
     text-transform: uppercase;
   }
 
@@ -840,7 +853,7 @@
   .lab-concepts > strong,
   .lab-concepts > p > span:first-child {
     color: var(--primary);
-    font-family: var(--font-mono);
+    font-family: var(--font-label);
     font-size: 0.78rem;
     letter-spacing: 0.07em;
     text-transform: uppercase;
@@ -889,7 +902,7 @@
   }
   .lesson-meta dt {
     color: var(--muted-foreground);
-    font-family: var(--font-mono);
+    font-family: var(--font-label);
     font-size: 0.76rem;
     text-transform: uppercase;
   }
@@ -1007,7 +1020,7 @@
   }
   .primer-ledger dt code {
     color: var(--primary);
-    font-family: var(--font-heading);
+    font-family: var(--font-math);
     font-size: 1rem;
     font-style: italic;
   }
@@ -1084,7 +1097,7 @@
   .primer-ledger dd small > span:first-child {
     margin-right: 0.55rem;
     color: oklch(0.48 0.12 63);
-    font-family: var(--font-mono);
+    font-family: var(--font-label);
     font-size: 0.76rem;
     font-weight: 700;
     letter-spacing: 0.08em;
@@ -1193,7 +1206,7 @@
   }
   .trace-causal-bar > span {
     color: var(--primary);
-    font-family: var(--font-mono);
+    font-family: var(--font-label);
     font-weight: 700;
     white-space: nowrap;
   }
@@ -1231,7 +1244,7 @@
     border-top: 1px solid rgb(255 255 255 / 12%);
     padding: 0.65rem 0.75rem 0.2rem 3.3rem;
     color: var(--code-subtle);
-    font-family: var(--font-mono);
+    font-family: var(--font-label);
     font-size: 0.7rem;
     letter-spacing: 0.02em;
   }
@@ -1347,7 +1360,7 @@
   }
   .line-meaning dt {
     color: var(--primary);
-    font-family: var(--font-mono);
+    font-family: var(--font-label);
     font-size: 0.76rem;
     font-weight: 700;
     text-transform: uppercase;
@@ -1374,7 +1387,7 @@
   .trace-reading-key {
     margin-top: 0.75rem;
     color: var(--muted-foreground);
-    font-family: var(--font-mono);
+    font-family: var(--font-label);
     font-size: 0.78rem;
     line-height: 1.35rem;
   }
@@ -1407,7 +1420,7 @@
   }
   .trace-prediction > span {
     color: var(--target-fg);
-    font-family: var(--font-mono);
+    font-family: var(--font-label);
     font-size: 0.76rem;
     letter-spacing: 0.07em;
     text-transform: uppercase;
@@ -1449,7 +1462,7 @@
     display: block;
     margin-bottom: 0.8rem;
     color: var(--muted-foreground);
-    font-family: var(--font-mono);
+    font-family: var(--font-label);
     font-size: 0.76rem;
     letter-spacing: 0.08em;
     text-transform: uppercase;
@@ -1516,7 +1529,7 @@
   }
   .variable-ledger > div > span {
     text-align: right;
-    font-family: var(--font-mono);
+    font-family: var(--font-label);
     font-size: 0.82rem;
   }
   .variable-ledger > div > span > b {
@@ -2014,7 +2027,7 @@
     align-items: center;
     gap: 0.4rem;
     color: var(--muted-foreground);
-    font-family: var(--font-mono);
+    font-family: var(--font-label);
     font-size: 0.68rem;
     text-transform: uppercase;
     letter-spacing: 0.08em;
@@ -2055,7 +2068,7 @@
     margin-bottom: 0.65rem;
     overflow-wrap: anywhere;
     color: var(--muted-foreground);
-    font-family: var(--font-mono);
+    font-family: var(--font-label);
     font-size: 0.76rem;
     letter-spacing: 0.08em;
     line-height: 1.2rem;

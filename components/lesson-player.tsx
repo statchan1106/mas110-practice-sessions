@@ -95,7 +95,7 @@ export function LessonPlayer({ lesson }: { lesson: Lesson }) {
       <CardHeader className="border-b px-5 py-5 sm:px-7 sm:py-6">
         <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-start">
           <div>
-            <p className="mb-1 font-mono text-xs uppercase tracking-[0.12em] text-primary">{lesson.eyebrow}</p>
+            <p className="mb-1 font-sans text-xs font-semibold uppercase tracking-[0.09em] text-primary">{lesson.eyebrow}</p>
             <CardTitle className="text-xl sm:text-2xl">{lesson.title}</CardTitle>
             <CardDescription className="mt-1.5">Predict first. Then reveal exactly how one entry cancels to zero.</CardDescription>
           </div>
