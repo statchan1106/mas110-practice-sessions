@@ -1,5 +1,6 @@
 export const chapterEightNotes = [
   {
+    id: 'determinant-rules',
     title: 'Signed volume and the determinant rules',
     slides: 'Printed slides 2–13',
     paragraphs: [
@@ -13,6 +14,7 @@ export const chapterEightNotes = [
     ],
   },
   {
+    id: 'cofactor-expansion',
     title: 'Cofactors and the second-difference matrix',
     slides: 'Printed slides 14–16',
     paragraphs: [
@@ -26,6 +28,7 @@ export const chapterEightNotes = [
     ],
   },
   {
+    id: 'schur-complements',
     title: 'Schur complements and low-rank determinants',
     slides: 'Printed slides 17–20',
     paragraphs: [
@@ -39,6 +42,7 @@ export const chapterEightNotes = [
     ],
   },
   {
+    id: 'inverse-updates',
     title: 'Woodbury and Sherman–Morrison',
     slides: 'Printed slides 21–24',
     paragraphs: [

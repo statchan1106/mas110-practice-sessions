@@ -5,7 +5,6 @@ import { MathText } from '@/components/math-text';
 import { SiteFooter } from '@/components/site-footer';
 import { SiteHeader } from '@/components/site-header';
 import { determinantLab } from '@/lib/chapter-eight/determinant';
-import { chapterEightNotes } from '@/lib/chapter-eight/lecture-notes';
 import { sitePath } from '@/lib/site-path';
 
 export const dynamic = 'force-static';
@@ -30,7 +29,7 @@ export default function ChapterEightHome() {
         </nav>
         <header className="chapter-header">
           <div>
-            <p className="section-kicker">Chapter 8</p>
+            <p className="section-kicker">Chapter 8 · Signed volume</p>
             <h1 className="course-title mt-4">Determinants</h1>
           </div>
           <div className="chapter-question">
@@ -89,52 +88,16 @@ export default function ChapterEightHome() {
           </MathText>
         </section>
 
-        <section
-          className="lecture-self-checks pb-10"
-          aria-labelledby="notes-title"
-        >
-          <h2 id="notes-title" className="section-title">
-            Lecture reference
-          </h2>
-          <div className="mt-4 max-w-3xl">
-            {chapterEightNotes.map(
-              ({ title, slides, paragraphs, equations }) => (
-                <details key={title}>
-                  <summary>
-                    {title}{' '}
-                    <span className="ml-2 text-xs font-normal text-muted-foreground">
-                      {slides}
-                    </span>
-                  </summary>
-                  <div className="mt-3">
-                    {paragraphs.map((paragraph) => (
-                      <p key={paragraph}>{paragraph}</p>
-                    ))}
-                    <div className="reasoning-equation mt-4 space-y-1 py-2">
-                      {equations.map((equation) => (
-                        <div
-                          key={equation}
-                          className="max-w-full [&>.math-text]:px-1"
-                        >
-                          <MathText tex={String.raw`\displaystyle ` + equation}>
-                            {null}
-                          </MathText>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                </details>
-              ),
-            )}
-          </div>
-        </section>
-
-        <aside className="source-note">
-          <span>Source</span>
+        <aside id="notes-title" className="source-note">
+          <span>Lecture reference</span>
           <p>
-            Wooseok Ha, KAIST MAS110 Lecture 8, <cite>Determinants</cite>, Fall
-            2026. References use the printed slide numbers. The lecture follows
-            Kang and Cho, Sections 8.1, 8.2, and 8.4.
+            Wooseok Ha, MAS110 Lecture 8, <cite>Determinants</cite>.{' '}
+            <a
+              className="text-link"
+              href={sitePath('/chapter-8/lecture-notes')}
+            >
+              Review the derivations
+            </a>
           </p>
         </aside>
       </main>
