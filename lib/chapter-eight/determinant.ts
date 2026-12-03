@@ -122,7 +122,8 @@ export const determinantLab: ChapterSection = {
     source: {
       filename: notebook.filename,
       url: original.githubUrl,
-      note: 'The source notebook uses pivoted LU and a matrix determinant lemma experiment. This trace uses the lecture’s second-difference matrix and an update small enough to calculate by hand.',
+      label: 'Related practice notebook',
+      note: 'The walkthrough starts from Lecture 8 Example 8.1 at $n=3$. It adds a cofactor calculation and a specific rank-one update using the lecture’s formulas. The linked notebook has its own pivoted LU and determinant lemma examples.',
     },
     initial: {
       title: 'The second-difference matrix for three coordinates',
@@ -150,7 +151,7 @@ export const determinantLab: ChapterSection = {
       {
         title: 'Expand along the first row',
         explanation:
-          'The lecture’s first-row expansion multiplies each entry by its signed cofactor. The last entry is zero, so two submatrices are enough.',
+          'Apply the first-row expansion from printed slides 14–15 to the second-difference matrix on slide 16. The last entry is zero, so only two submatrices contribute.',
         watchFor:
           'What are $\\det(A_{11})$ and $\\det(A_{12})$ before applying the position signs?',
         code: [
@@ -290,7 +291,7 @@ export const determinantLab: ChapterSection = {
       {
         title: 'Update the determinant with one solve',
         explanation:
-          'Equation (8.7) multiplies the known determinant by $1+v^\\top A^{-1}u$. Compute $A^{-1}u$ as the solution of a linear system.',
+          'To practice equation (8.7) from printed slide 20, we choose $u=v=e_1$ for this lab. The equation multiplies the known determinant by $1+v^\\top A^{-1}u$. Compute $A^{-1}u$ as the solution of a linear system.',
         watchFor:
           'Which entry of $A$ will $e_1e_1^\\top$ change? Which coordinate of the solved vector will $v^\\top w$ select?',
         code: [
