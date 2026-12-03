@@ -7,7 +7,25 @@ import { MathText } from '@/components/math-text';
 import { SiteFooter } from '@/components/site-footer';
 import { SiteHeader } from '@/components/site-header';
 import type { ChapterSection } from '@/lib/chapter/shared';
+import { mathExpressions } from '@/lib/math-expressions';
+import { splitMathProse } from '@/lib/math-prose';
 import { sitePath } from '@/lib/site-path';
+
+function LabEquation({ equation }: { equation: string }) {
+  const [part, next] = splitMathProse(equation);
+  const expression =
+    part?.kind === 'math' && !next ? part.value : mathExpressions.get(equation);
+
+  return (
+    <p className="reasoning-equation">
+      <MathText
+        tex={expression ? String.raw`\displaystyle ` + expression : undefined}
+      >
+        {equation}
+      </MathText>
+    </p>
+  );
+}
 
 export function ChapterSectionPage({
   section,
@@ -37,10 +55,10 @@ export function ChapterSectionPage({
         className="mx-auto max-w-[108rem] px-4 pb-20 pt-8 sm:px-6 sm:pt-10 lg:px-8"
       >
         <nav className="course-breadcrumb" aria-label="Breadcrumb">
-          <a href={sitePath('/')}>Practice sessions</a>
-          <span>/</span>
+          <a href={sitePath('/#chapters')}>Practice sessions</a>
+          <span aria-hidden="true">/</span>
           <a href={sitePath(chapterHref)}>Chapter {chapterNumber}</a>
-          <span>/</span>
+          <span aria-hidden="true">/</span>
           <span aria-current="page">{section.number}</span>
         </nav>
 
@@ -172,11 +190,7 @@ export function ChapterSectionPage({
                   {item.paragraphs.map((paragraph) => (
                     <p key={paragraph}>{paragraph}</p>
                   ))}
-                  {item.equation && (
-                    <p className="reasoning-equation">
-                      <MathText>{item.equation}</MathText>
-                    </p>
-                  )}
+                  {item.equation && <LabEquation equation={item.equation} />}
                 </article>
               ))}
             </div>

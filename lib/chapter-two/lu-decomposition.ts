@@ -13,7 +13,7 @@ export const luDecompositionSection: ChapterSection = {
     'Build one deterministic rank-2 matrix, read SciPy’s LU factors, and verify the result.',
   focus: 'low rank → LU → check',
   learningGoal:
-    'See what SciPy returns, why $Q = P$.T gives $Q \\mathbin{\\mathtt{@}} A = L \\mathbin{\\mathtt{@}} U$, and where rank deficiency appears.',
+    'See what SciPy returns, why $Q=P^{\\mathsf T}$ gives $QA=LU$, and where rank deficiency appears.',
   lectureConcepts: [
     'Rank of a product',
     'Rectangular LU',
@@ -35,7 +35,7 @@ export const luDecompositionSection: ChapterSection = {
     {
       term: 'Pivoted LU',
       definition:
-        'SciPy returns $A = P L U$. Setting $Q = P$.T gives the course form $Q A = L U$.',
+        'SciPy returns $A=PLU$. Setting $Q=P^{\\mathsf T}$ gives the course form $QA=LU$.',
       relation: '$A = P L U \\Longleftrightarrow  Q A = L U$',
       watchFor: 'Q changes row order but not rank.',
     },
@@ -61,7 +61,7 @@ export const luDecompositionSection: ChapterSection = {
       title: 'Build rank into the example',
       description:
         'We will multiply a 3×2 matrix by a 2×4 matrix, forcing the result through a two-dimensional middle space.',
-      equation: '(3×2)(2×4) → 3×4 with rank at most 2',
+      equation: '$(3\\times2)(2\\times4)\\to3\\times4$ with rank at most $2$',
     },
     steps: [
       {

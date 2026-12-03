@@ -274,7 +274,8 @@ export const linearTransformationsSection: ChapterSection = {
           {
             action: 'Reflects v across span(u).',
             shape: '(2, 2) @ (2,) → v_ref: (2,)',
-            operation: '[[0,1],[1,0]] @ [2,1] → [1,2].',
+            operation:
+              '$\\begin{pmatrix}0&1\\\\1&0\\end{pmatrix}\\binom{2}{1}=\\binom{1}{2}$.',
           },
         ],
         title: 'Reflect across the same line',

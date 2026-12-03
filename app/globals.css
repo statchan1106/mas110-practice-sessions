@@ -601,9 +601,15 @@
   .chapter-header > div {
     min-width: 0;
   }
+  .chapter-header .course-title {
+    overflow-wrap: anywhere;
+  }
   @media (max-width: 360px) {
     .course-title {
       font-size: 2.65rem;
+    }
+    .chapter-header .course-title {
+      font-size: clamp(2.15rem, 11vw, 2.6rem);
     }
   }
 
@@ -800,8 +806,9 @@
     font-size: 0.86rem;
     line-height: 1.45rem;
   }
-  .chapter-lab-row > code {
+  .syllabus-focus {
     color: var(--primary);
+    font-family: var(--font-mono);
     font-size: 0.78rem;
     white-space: normal;
   }
@@ -1710,7 +1717,7 @@
     .chapter-lab-row {
       grid-template-columns: 2.6rem minmax(0, 1fr);
     }
-    .chapter-lab-row > code,
+    .syllabus-focus,
     .chapter-lab-row .syllabus-action {
       display: none;
     }

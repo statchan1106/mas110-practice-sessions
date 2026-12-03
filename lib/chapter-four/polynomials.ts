@@ -264,7 +264,7 @@ export const polynomialsSection: ChapterSection = {
           line(
             'Multiplies polynomial functions.',
             'polynomial coefficients → polynomial coefficients',
-            'For $f=t$ and $g=t^{2}$, product$=t^{3}$.',
+            'For $f=t$ and $g=t^{2}$, the product is $fg=t^{3}$.',
           ),
           line(
             'Finds an antiderivative.',
@@ -488,8 +488,8 @@ export const polynomialsSection: ChapterSection = {
         after: {
           title: 'The same projection in a different basis',
           description:
-            'The two bases describe the same approximation space, so both computations give the constant 1/3.',
-          equation: '(EᵀGE)α = EᵀG[target]; projection_gram = projection',
+            'The two bases span the same approximation space. Both `projection_gram` and `projection` give the constant $1/3$.',
+          equation: '$(E^{\\mathsf T}GE)\\alpha=E^{\\mathsf T}G[\\mathrm{target}]$',
           matrices: [
             {
               label: '[H | rhs]',

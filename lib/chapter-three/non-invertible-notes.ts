@@ -11,7 +11,7 @@ export const nonInvertibleLectureNotes: NonNullable<
     {
       symbol: '$A \\in  \\mathbb R^{m\\times n}$; here $m = 3, n = 4$',
       meaning:
-        'm counts equations (rows); n counts unknowns (columns). A maps inputs in $\\mathbb R^{n}$ to outputs in $\\mathbb R^{m}$. $\\mathbb R$ means the real numbers; ∈ means “belongs to.”',
+        '$m$ counts equations (rows) and $n$ counts unknowns (columns). $A$ maps inputs in $\\mathbb R^{n}$ to outputs in $\\mathbb R^{m}$. $\\mathbb R$ denotes the real numbers and $\\in$ means “belongs to.”',
     },
     {
       symbol:
@@ -43,7 +43,7 @@ export const nonInvertibleLectureNotes: NonNullable<
       symbol:
         '$\\operatorname{span}\\{n_{1}, n_{2}\\}; x_{p} + \\operatorname{Null}(A)$',
       meaning:
-        'span means every linear combination $\\alpha n_{1} + \\beta n_{2}$. Adding $x_{p}$ to a set means adding it to every vector in that set. ⇔ means “if and only if”: both directions hold.',
+        'The span contains every linear combination $\\alpha n_{1}+\\beta n_{2}$. Adding $x_{p}$ to a set means adding it to every vector in that set. $\\Leftrightarrow$ means “if and only if,” so both directions hold.',
     },
     {
       symbol: 'NumPy: (3, 4), (4,), @, [1, 2]',

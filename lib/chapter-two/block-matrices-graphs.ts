@@ -54,7 +54,7 @@ export const blockMatricesGraphsSection: ChapterSection = {
       term: 'Compatible blocks',
       definition:
         'Blocks in one block row need the same height; blocks in one block column need the same width.',
-      relation: '$X = [[A, B], [C, D]]$',
+      relation: '$X=\\begin{pmatrix}A&B\\\\C&D\\end{pmatrix}$',
       watchFor: 'The divider is a boundary, not another matrix entry.',
     },
     {
@@ -67,8 +67,8 @@ export const blockMatricesGraphsSection: ChapterSection = {
     {
       term: 'Adjacency power',
       definition:
-        'Entry (i,j) of $G^{2}$ counts the length-two walks from vertex i to vertex j.',
-      relation: '(adj²)ᵢⱼ = # two-step walks',
+        'Entry $(i,j)$ of the squared adjacency matrix counts the length-two walks from vertex $i$ to vertex $j$.',
+      relation: '$(\\mathtt{adj}^{2})_{ij}$ counts two-step walks.',
       watchFor: 'A walk may revisit a vertex; it is not always a path.',
     },
   ],
@@ -301,7 +301,7 @@ export const blockMatricesGraphsSection: ChapterSection = {
               'Squares the adjacency matrix to combine two consecutive edges.',
             shape: '(4, 4) @ (4, 4) → adj2: (4, 4)',
             operation:
-              'adj$2[i,j] = \\sum _{k}$ adj[i,k]adj[k,j]; k chooses the middle vertex.',
+              '$(\\mathtt{adj}^{2})_{ij}=\\sum_k \\mathtt{adj}_{ik}\\mathtt{adj}_{kj}$, where $k$ is the middle vertex.',
           },
           {
             action: 'Reads the count from vertex 1 to vertex 4.',
@@ -322,13 +322,13 @@ export const blockMatricesGraphsSection: ChapterSection = {
           },
         ],
         after: {
-          title: 'adj² counts the two routes',
+          title: '$\\mathtt{adj}^{2}$ counts the two routes',
           description:
             'Both highlighted branches start at 1 and arrive at 4 in two edges.',
           graph: activeGraph,
           matrices: [
             {
-              label: 'adj²',
+              label: '$\\mathtt{adj}^{2}$',
               values: [
                 [2, 0, 0, 2],
                 [0, 2, 2, 0],
@@ -338,7 +338,8 @@ export const blockMatricesGraphsSection: ChapterSection = {
               cellTones: toneCells([[0, 3]], 'result'),
             },
           ],
-          callout: 'adj$2[0,3] = 2$: via vertex 2 or via vertex 3.',
+          callout:
+            'The value of `adj2[0, 3]` is $2$, via vertex 2 or vertex 3.',
         },
       },
     ],

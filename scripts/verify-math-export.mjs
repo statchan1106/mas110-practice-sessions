@@ -4,6 +4,17 @@ import path from 'node:path';
 
 const root = path.resolve('dist/client');
 const pages = [
+  'chapter-2.html',
+  ...[
+    'gaussian-elimination',
+    'block-matrices-graphs',
+    'lu-decomposition',
+    'gaussian-detail',
+  ].map((slug) => `chapter-2/${slug}.html`),
+  'chapter-3.html',
+  ...['null-space', 'linear-transformations', 'non-invertible-system'].map(
+    (slug) => `chapter-3/${slug}.html`,
+  ),
   'chapter-4.html',
   ...['inner-products', 'polynomials', 'qr-decomposition', 'least-squares'].map(
     (slug) => `chapter-4/${slug}.html`,

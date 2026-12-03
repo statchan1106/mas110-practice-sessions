@@ -137,10 +137,6 @@ const expressions: Array<[string, string]> = [
     'p(t) = 1/3; min ∫₋₁¹ (t²−p(t))² dt = 8/45',
     String.raw`p(t)=\frac13;\quad \min_{p\in\mathcal P_1}\int_{-1}^1(t^2-p(t))^2\,dt=\frac8{45}`,
   ],
-  [
-    '(EᵀGE)α = EᵀG[target]; projection_gram = projection',
-    String.raw`(E^{\mathsf T}GE)\alpha=E^{\mathsf T}G[\mathrm{target}];\quad \mathtt{projection\_gram}=\mathtt{projection}`,
-  ],
   ['A = [a₁ | a₂] ∈ ℝ³ˣ²', String.raw`A=[a_1\mid a_2]\in\mathbb R^{3\times2}`],
   [
     'wⱼ; qⱼ = wⱼ/‖wⱼ‖₂',
@@ -184,10 +180,6 @@ const expressions: Array<[string, string]> = [
   [
     'a₂ = r₁₂q₁ + w₂; q₁ᵀw₂ = 0',
     String.raw`a_2=r_{12}q_1+w_2;\quad q_1^{\mathsf T}w_2=0`,
-  ],
-  [
-    'A = QR; R is upper triangular',
-    String.raw`A=QR;\quad R\text{ is upper triangular}`,
   ],
   [
     'P = QQᵀ; P² = P; P ≠ I₃',

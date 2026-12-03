@@ -226,7 +226,7 @@ export const leastSquaresSection: ChapterSection = {
             action: 'Forms the Gram matrix from column dot products.',
             shape: '(2, 3) @ (3, 2) → G: (2, 2)',
             operation:
-              '$G = [[2,-1],[-1,2]]$. Its determinant is 3, so it is invertible here.',
+              '$G=\\begin{pmatrix}2&-1\\\\-1&2\\end{pmatrix}$. Its determinant is $3$, so it is invertible.',
           },
           {
             action: 'Forms the normal-equation right-hand side.',
@@ -427,7 +427,7 @@ export const leastSquaresSection: ChapterSection = {
             action: 'Computes the coefficient matrix of A in that basis.',
             shape: '(2, 3) @ (3, 2) → R: (2, 2)',
             operation:
-              '$R = [[\\sqrt{2},-1/\\sqrt{2}],[0,\\sqrt{6}/2]]$; its diagonal is nonzero.',
+              '$R=\\begin{pmatrix}\\sqrt{2}&-1/\\sqrt{2}\\\\0&\\sqrt{6}/2\\end{pmatrix}$. Its diagonal entries are nonzero.',
           },
           {
             action: 'Solves the smaller triangular system.',

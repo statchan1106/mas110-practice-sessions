@@ -44,7 +44,8 @@ export const gaussianDetailSection: ChapterSection = {
       term: 'Row update',
       definition:
         'Subtracting m times the pivot row makes the active target entry zero.',
-      relation: 'target row ← target row − m × pivot row',
+      relation:
+        '$\\text{target row}\\gets\\text{target row}-m\\cdot\\text{pivot row}$',
       watchFor: 'Only the target row changes.',
     },
   ],

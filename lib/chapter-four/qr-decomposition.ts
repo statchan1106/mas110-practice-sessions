@@ -199,7 +199,7 @@ export const qrSection: ChapterSection = {
     eyebrow: 'Lab 4.3 · Lecture QR example',
     title: 'Build the two columns of Q and read R',
     objective:
-      'Keep the lecture’s $A = [[-1,1],[0,1],[1,0]]$ throughout. The same column-space basis leads directly to Lab 4.4.',
+      'Keep the lecture’s $A=\\begin{pmatrix}-1&1\\\\0&1\\\\1&0\\end{pmatrix}$ throughout. The same column-space basis leads directly to Lab 4.4.',
     source: {
       label: 'Maintained notebook',
       filename: qrNotebook.filename,
@@ -337,14 +337,14 @@ export const qrSection: ChapterSection = {
           line(
             'Reads the original columns’ coordinates.',
             '(2, 3) @ (3, 2) → R: (2, 2)',
-            '$R = [[\\sqrt{2},-1/\\sqrt{2}],[0,\\sqrt{6}/2]]$, up to rounding.',
+            '$R=\\begin{pmatrix}\\sqrt{2}&-1/\\sqrt{2}\\\\0&\\sqrt{6}/2\\end{pmatrix}$, up to rounding.',
           ),
         ],
         after: {
           title: 'A reduced QR factorization',
           description:
-            'The triangular matrix records how to recombine the two orthonormal directions.',
-          equation: 'A = QR; R is upper triangular',
+            'The upper triangular factor $R$ records how to recombine the two orthonormal directions.',
+          equation: '$A=QR$',
           matrices: [
             { label: 'Q', values: Q },
             { label: 'R', values: R },

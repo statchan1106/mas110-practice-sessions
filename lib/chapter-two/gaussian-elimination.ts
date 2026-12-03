@@ -174,7 +174,7 @@ export const gaussianEliminationSection: ChapterSection = {
             },
           ],
           callout:
-            'Here P happens to equal Q because one row-swap matrix is symmetric. $Q = P$.T is the general convention.',
+            'Here $P=Q$ because a single row-swap matrix is symmetric. In general, $Q=P^{\\mathsf T}$.',
         },
       },
       {

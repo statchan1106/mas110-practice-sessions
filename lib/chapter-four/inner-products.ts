@@ -288,7 +288,7 @@ export const innerProductsSection: ChapterSection = {
           description:
             'A positive dot product gives an acute angle between nonzero vectors.',
           equation: 'cos φ = 4/5; φ ≈ 36.87°',
-          matrices: [{ label: 'cos φ', values: [['4/5']] }],
+          matrices: [{ label: '$\\cos\\varphi$', values: [['4/5']] }],
         },
       },
       {

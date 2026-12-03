@@ -84,7 +84,9 @@ function Plot({
     <div ref={ref} className="geometry-plot">
       <svg
         viewBox={`0 0 ${width} ${height}`}
-        aria-labelledby={`${id}-title ${id}-desc`}
+        role="img"
+        aria-labelledby={`${id}-title`}
+        aria-describedby={`${id}-desc`}
       >
         <title id={`${id}-title`}>{plainMathProse(summary)}</title>
         <desc id={`${id}-desc`}>
@@ -240,7 +242,10 @@ function Slider({
   return renderMathProse(
     <div className="geometry-field">
       <label htmlFor={id}>
-        <MathText>{label}</MathText> <output htmlFor={id}>{fmt(value)}</output>
+        <MathText>{label}</MathText>
+        <output htmlFor={id} aria-hidden="true">
+          {fmt(value)}
+        </output>
       </label>
       <input
         id={id}
@@ -249,6 +254,7 @@ function Slider({
         min={min}
         max={max}
         step={step}
+        aria-valuetext={fmt(value)}
         onChange={(e) => onChange(Number(e.target.value))}
       />
     </div>,
@@ -278,12 +284,12 @@ function InnerProductExplorer() {
     <>
       <p>
         {
-          'Keep $v = (2,1)^{\\mathsf T}$ fixed. Rotate u relative to v or change its length. At 90° the projection vanishes; at length zero the angle is undefined.'
+          'Keep $v = (2,1)^{\\mathsf T}$ fixed. Rotate $u$ relative to $v$ or change its length. The projection vanishes at 90°. At length zero the angle is undefined.'
         }
       </p>
       <div className="geometry-controls">
         <Slider
-          label="Angle φ (degrees)"
+          label={'Angle $\\varphi$ (degrees)'}
           value={angle}
           min={0}
           max={180}
@@ -291,7 +297,7 @@ function InnerProductExplorer() {
           onChange={setAngle}
         />
         <Slider
-          label="Length ‖u‖₂"
+          label={'Length $\\lVert u\\rVert_2$'}
           value={magnitude}
           min={0}
           max={3}
@@ -301,12 +307,15 @@ function InnerProductExplorer() {
       </div>
       <Metrics
         items={[
-          ['⟨u,v⟩', fmt(g.dot)],
+          ['$\\langle u,v\\rangle$', fmt(g.dot)],
           [
-            'cos φ',
+            '$\\cos\\varphi$',
             g.cosine === null ? 'undefined · zero vector' : fmt(g.cosine),
           ],
-          ['vᵀe', fmt(g.v[0] * g.residual[0] + g.v[1] * g.residual[1])],
+          [
+            '$v^{\\mathsf T}e$',
+            fmt(g.v[0] * g.residual[0] + g.v[1] * g.residual[1]),
+          ],
         ]}
       />
       <Plot
@@ -315,25 +324,25 @@ function InnerProductExplorer() {
         yLabel="second coordinate"
         series={[
           {
-            label: 'v · fixed direction',
+            label: '$v$ · fixed direction',
             points: [[0, 0], g.v],
             tone: 'neutral',
             vector: true,
           },
           {
-            label: 'u · input',
+            label: '$u$ · input',
             points: [[0, 0], g.u],
             tone: 'target',
             vector: true,
           },
           {
-            label: 'p · projection',
+            label: '$p$ · projection',
             points: [[0, 0], g.projected],
             tone: 'source',
             vector: true,
           },
           {
-            label: 'e = u − p · residual',
+            label: '$e=u-p$ · residual',
             points: [g.projected, g.u],
             tone: 'result',
             dashed: true,
@@ -342,13 +351,8 @@ function InnerProductExplorer() {
         ]}
       />
       <p className="geometry-result">
-        {'$u =$ '}
-        {tuple(g.u)}
-        {'; $p =$ '}
-        {tuple(g.projected)}
-        {'; $e =$ '}
-        {tuple(g.residual)}. The perpendicularity check stays zero as the input
-        changes.
+        {`$u=${tuple(g.u)}$, $p=${tuple(g.projected)}$, and $e=${tuple(g.residual)}$. `}
+        The perpendicularity check stays zero as the input changes.
       </p>
     </>,
   );
@@ -384,14 +388,16 @@ function PolynomialExplorer() {
       </p>
       <div className="geometry-controls">
         <Slider
-          label="Target degree n"
+          label="Target degree $n$"
           value={degree}
           min={2}
           max={8}
           onChange={setDegree}
         />
         <div className="geometry-field">
-          <label htmlFor={id}>Approximation space</label>
+          <label htmlFor={id}>
+            <span>{'Approximation space $\\mathcal P_k$'}</span>
+          </label>
           <select
             id={id}
             value={approximation}
@@ -399,7 +405,7 @@ function PolynomialExplorer() {
           >
             {[0, 1, 2, 3].map((k) => (
               <option key={k} value={k}>
-                𝒫{k} · degree at most {k}
+                Degree at most {k}
               </option>
             ))}
           </select>
@@ -408,11 +414,14 @@ function PolynomialExplorer() {
       <Metrics
         items={[
           ['Integrated squared error', fmt(g.error)],
-          ['Largest |⟨e,qⱼ⟩|', fmt(Math.max(...g.orthogonality.map(Math.abs)))],
+          [
+            'Largest $|\\langle e,q_j\\rangle|$',
+            fmt(Math.max(...g.orthogonality.map(Math.abs))),
+          ],
         ]}
       />
       <Plot
-        summary={`Projection of t^${degree} onto polynomials of degree at most ${approximation}`}
+        summary={`Projection of t to the power ${degree} onto polynomials of degree at most ${approximation}`}
         xLabel="argument t"
         yLabel="function value"
         equalUnits={false}
@@ -423,12 +432,12 @@ function PolynomialExplorer() {
             tone: 'target',
           },
           {
-            label: 'p(t) · closest polynomial',
+            label: '$p(t)$ · closest polynomial',
             points: sample(g.projected),
             tone: 'source',
           },
           {
-            label: 'e(t) = f(t) − p(t)',
+            label: '$e(t)=f(t)-p(t)$',
             points: sample(g.residual),
             tone: 'result',
             dashed: true,
@@ -519,8 +528,8 @@ function QRExplorer() {
       </div>
       <Metrics
         items={[
-          ['r₁₂', fmt(g.r12)],
-          ['r₂₂ = ‖w₂‖₂', fmt(g.r22)],
+          ['$r_{12}$', fmt(g.r12)],
+          ['$r_{22}=\\lVert w_2\\rVert_2$', fmt(g.r22)],
           ['Column rank', g.dependent ? '1 · dependent' : '2 · independent'],
         ]}
       />
@@ -532,8 +541,8 @@ function QRExplorer() {
       />
       <p className="geometry-result" role={g.dependent ? 'status' : undefined}>
         {g.dependent
-          ? 'The remainder is zero. Do not normalize it; there is no second column-space direction. A QR factorization can still exist with singular R.'
-          : `$a_2=${fmt(g.r12)}q_1+${fmt(g.r22)}q_2$. The normalization changes the remainder’s length to 1, while R keeps the original scale.`}
+          ? 'The remainder is zero and there is no second column-space direction to normalize. A QR factorization can still exist with a singular $R$.'
+          : `$a_2=${fmt(g.r12)}q_1+${fmt(g.r22)}q_2$. The normalization changes the remainder’s length to 1, while $R$ keeps the original scale.`}
       </p>
     </>,
   );
@@ -547,7 +556,7 @@ function LeastSquaresExplorer() {
     <>
       <p>
         {
-          'Keep A fixed and vary only $b_{2}$ in $b = (1,b_{2},1)^{\\mathsf T}$. The graph is a 2D orthonormal slice through the fitted vector and the residual in $\\mathbb R^{3}$. The vertical coordinate is along $\\ell /\\sqrt{3}$, where $\\ell  = (1,-1,1)^{\\mathsf T}$; it can be negative.'
+          'Keep $A$ fixed and vary only $b_{2}$ in $b = (1,b_{2},1)^{\\mathsf T}$. The graph is a 2D orthonormal slice through the fitted vector and the residual in $\\mathbb R^{3}$. The vertical coordinate is along $\\ell /\\sqrt{3}$, where $\\ell  = (1,-1,1)^{\\mathsf T}$. This coordinate can be negative.'
         }
       </p>
       <div className="geometry-controls">
@@ -560,7 +569,7 @@ function LeastSquaresExplorer() {
           onChange={setObservation}
         />
         <Slider
-          label="Null-space shift t · duplicated column"
+          label="Null-space shift $t$ · duplicated column"
           value={shift}
           min={-2}
           max={2}
@@ -590,7 +599,7 @@ function LeastSquaresExplorer() {
             vector: true,
           },
           {
-            label: 'b · observation',
+            label: '$b$ · observation',
             points: [
               [0, 0],
               [g.sliceFit, g.sliceNormal],
@@ -599,7 +608,7 @@ function LeastSquaresExplorer() {
             vector: true,
           },
           {
-            label: 'e · perpendicular residual',
+            label: '$e$ · perpendicular residual',
             points: [
               [g.sliceFit, 0],
               [g.sliceFit, g.sliceNormal],
@@ -611,10 +620,7 @@ function LeastSquaresExplorer() {
         ]}
       />
       <p className="geometry-result">
-        {'$\\hat{b} =$ '}
-        {tuple(g.fitted)}
-        {'; $e =$ '}
-        {tuple(g.residual)}.{' '}
+        {`$\\hat{b}=${tuple(g.fitted)}$ and $e=${tuple(g.residual)}$. `}
         {g.sse < 1e-10
           ? 'This target is reachable, so the fit is exact.'
           : 'The residual is perpendicular even though it is nonzero.'}
@@ -622,8 +628,10 @@ function LeastSquaresExplorer() {
       <p>
         With column 2 duplicated,{' '}
         {`$\\theta(t)=${tuple(g.coefficients)}=\\theta_{\\min}+t(0,1,-1)^{\\mathsf T}$`}
-        . Changing t preserves the fitted output and squared error; {'$t=0$'}{' '}
-        selects the smallest coefficient norm.
+        .{' '}
+        {
+          'Changing $t$ preserves the fitted output and squared error. At $t=0$ the coefficient norm is smallest.'
+        }
       </p>
     </>,
   );

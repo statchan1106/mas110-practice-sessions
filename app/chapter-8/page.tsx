@@ -1,9 +1,6 @@
 import type { Metadata } from 'next';
-import { ArrowRight } from 'lucide-react';
-import { renderMathProse } from '@/components/math-prose';
+import { ChapterOverview } from '@/components/chapter-overview';
 import { MathText } from '@/components/math-text';
-import { SiteFooter } from '@/components/site-footer';
-import { SiteHeader } from '@/components/site-header';
 import { determinantLab } from '@/lib/chapter-eight/determinant';
 import { sitePath } from '@/lib/site-path';
 
@@ -15,93 +12,44 @@ export const metadata: Metadata = {
 };
 
 export default function ChapterEightHome() {
-  return renderMathProse(
-    <div className="min-h-screen">
-      <SiteHeader />
-      <main
-        id="main-content"
-        className="mx-auto max-w-[108rem] px-4 pb-20 pt-8 sm:px-6 sm:pt-10 lg:px-8"
+  return (
+    <ChapterOverview
+      chapter={8}
+      topic="Signed volume"
+      title="Determinants"
+      question="What happens to the determinant when we change a matrix?"
+      sections={[determinantLab]}
+    >
+      <section
+        className="lecture-bridge mb-8 flex flex-wrap items-center gap-x-10 gap-y-3"
+        aria-labelledby="example-title"
       >
-        <nav className="course-breadcrumb" aria-label="Breadcrumb">
-          <a href={sitePath('/#chapters')}>Practice sessions</a>
-          <span aria-hidden="true">/</span>
-          <span aria-current="page">Chapter 8</span>
-        </nav>
-        <header className="chapter-header">
-          <div>
-            <p className="section-kicker">Chapter 8 · Signed volume</p>
-            <h1 className="course-title mt-4">Determinants</h1>
-          </div>
-          <div className="chapter-question">
-            <span>One question</span>
-            <p>What happens to the determinant when we change a matrix?</p>
-          </div>
-        </header>
-
-        <section className="py-8 sm:py-10" aria-labelledby="lab-title">
-          <h2 id="lab-title" className="section-title">
-            Guided Python lab
+        <div>
+          <h2 id="example-title" className="section-title">
+            The second difference matrix
           </h2>
-          <p className="mt-3 text-base leading-7 text-muted-foreground">
-            Read each active Python line, predict the result, then reveal the
-            change.
+          <p className="mt-3 max-w-xl text-base leading-7 text-muted-foreground">
+            {
+              'The lab uses the $n=3$ case of Example 8.1. Its zero in the first row simplifies the cofactor expansion, and its tridiagonal structure simplifies elimination.'
+            }
           </p>
-          <ol className="syllabus-list mt-6">
-            <li>
-              <a
-                className="chapter-lab-row group"
-                href={sitePath('/chapter-8/' + determinantLab.slug)}
-              >
-                <span className="syllabus-number">{determinantLab.number}</span>
-                <span className="min-w-0">
-                  <strong>{determinantLab.title}</strong>
-                  <small>{determinantLab.summary}</small>
-                </span>
-                <code>{determinantLab.focus}</code>
-                <span className="syllabus-action">
-                  Open lab{' '}
-                  <ArrowRight className="size-3.5" aria-hidden="true" />
-                </span>
-              </a>
-            </li>
-          </ol>
-        </section>
-
-        <section
-          className="lecture-bridge mb-8 flex flex-wrap items-center gap-x-10 gap-y-3"
-          aria-labelledby="example-title"
+        </div>
+        <MathText
+          tex={String.raw`A=\begin{pmatrix}2&-1&0\\-1&2&-1\\0&-1&2\end{pmatrix}`}
         >
-          <div>
-            <h2 id="example-title" className="section-title">
-              The second difference matrix
-            </h2>
-            <p className="mt-3 max-w-xl text-base leading-7 text-muted-foreground">
-              {
-                'The lab uses the $n=3$ case of Example 8.1. Its zero in the first row simplifies the cofactor expansion, and its tridiagonal structure simplifies elimination.'
-              }
-            </p>
-          </div>
-          <MathText
-            tex={String.raw`A=\begin{pmatrix}2&-1&0\\-1&2&-1\\0&-1&2\end{pmatrix}`}
-          >
-            {null}
-          </MathText>
-        </section>
+          {null}
+        </MathText>
+      </section>
 
-        <aside id="notes-title" className="source-note">
-          <span>Lecture reference</span>
-          <p>
-            Wooseok Ha, MAS110 Lecture 8, <cite>Determinants</cite>.{' '}
-            <a
-              className="text-link"
-              href={sitePath('/chapter-8/lecture-notes')}
-            >
-              Review the derivations
-            </a>
-          </p>
-        </aside>
-      </main>
-      <SiteFooter />
-    </div>,
+      <aside id="notes-title" className="source-note">
+        <span>Lecture reference</span>
+        <p>
+          Wooseok Ha, MAS110 Lecture 8, <cite>Determinants</cite>.{' '}
+          <a className="text-link" href={sitePath('/chapter-8/lecture-notes')}>
+            Review the derivations
+          </a>
+        </p>
+      </aside>
+    </ChapterOverview>
   );
 }
